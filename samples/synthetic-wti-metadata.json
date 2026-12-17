@@ -1,0 +1,26 @@
+{
+  "dataLabel": "SIMULATED DATA - synthetic daily WTI-like series; not real market data",
+  "isSimulated": true,
+  "licenseNote": "Synthetic data generated for MarketMind AI. No real market observations. Released under CC0-1.0 (public domain dedication).",
+  "generator": "samples/generate_synthetic_wti.py",
+  "seed": 20260617,
+  "generatedFrom": {
+    "startDate": "2025-01-02",
+    "endDate": "2026-12-15",
+    "businessDaysOnly": true,
+    "basePriceUsdPerBarrel": 74.0,
+    "dailyVolatility": 0.0075
+  },
+  "rowCount": 509,
+  "injectedAnomalies": [
+    {
+      "date": "2026-06-17",
+      "type": "level_shift",
+      "direction": "up",
+      "shiftFraction": 0.17,
+      "observedLogReturn": 0.168988,
+      "note": "One persistent step up so exactly one daily return is anomalous."
+    }
+  ],
+  "largestAbsLogReturnOutsideAnomalyDate": 0.023793
+}

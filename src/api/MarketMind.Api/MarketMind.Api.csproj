@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\MarketMind.Application\MarketMind.Application.csproj" />
+    <ProjectReference Include="..\MarketMind.Domain\MarketMind.Domain.csproj" />
+    <ProjectReference Include="..\MarketMind.Infrastructure\MarketMind.Infrastructure.csproj" />
+    <ProjectReference Include="..\MarketMind.Persistence.PostgreSql\MarketMind.Persistence.PostgreSql.csproj" />
+    <ProjectReference Include="..\MarketMind.Persistence.PostgreSql.Migrations\MarketMind.Persistence.PostgreSql.Migrations.csproj" />
+  </ItemGroup>
+</Project>
