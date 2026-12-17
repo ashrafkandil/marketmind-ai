@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="../../tests/api/MarketMind.Persistence.Contracts/MarketMind.Persistence.Contracts.csproj" />
+  <Project Path="../../tests/api/MarketMind.Persistence.PostgreSql.Tests/MarketMind.Persistence.PostgreSql.Tests.csproj" />
+  <Project Path="../../tests/api/MarketMind.Tests/MarketMind.Tests.csproj" />
+  <Project Path="MarketMind.Api/MarketMind.Api.csproj" />
+  <Project Path="MarketMind.Application/MarketMind.Application.csproj" />
+  <Project Path="MarketMind.Domain/MarketMind.Domain.csproj" />
+  <Project Path="MarketMind.Infrastructure/MarketMind.Infrastructure.csproj" />
+  <Project Path="MarketMind.Persistence.PostgreSql.Migrations/MarketMind.Persistence.PostgreSql.Migrations.csproj" />
+  <Project Path="MarketMind.Persistence.PostgreSql/MarketMind.Persistence.PostgreSql.csproj" />
+</Solution>

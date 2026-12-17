@@ -1,0 +1,10 @@
+[project]
+name = "marketmind-ai"
+version = "0.1.0"
+description = "Private analytics service for MarketMind AI. First slice: causal rolling statistics and MAD anomaly flags."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,17 @@
+.git/
+.github/
+.cloud-attachments/
+.freebuff/
+.env
+data/
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+**/bin/
+**/obj/
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+tests/

@@ -1,0 +1,62 @@
+name: marketmind-ai
+
+services:
+  postgres:
+    image: postgres:18.1-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-marketmind}
+      POSTGRES_USER: ${POSTGRES_USER:-marketmind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      # PostgreSQL 18 images keep PGDATA under /var/lib/postgresql/<major>/docker.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ai:
+    build:
+      context: .
+      dockerfile: src/ai/Dockerfile
+    restart: unless-stopped
+    environment:
+      MARKETMIND_AI_TOKEN: ${MARKETMIND_AI_TOKEN:?Set MARKETMIND_AI_TOKEN in .env}
+    # No published ports: internal Compose network only.
+
+  api:
+    build:
+      context: .
+      dockerfile: src/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai:
+        condition: service_started
+    environment:
+      MARKETMIND_DB_CONNECTION: Host=postgres;Port=5432;Database=${POSTGRES_DB:-marketmind};Username=${POSTGRES_USER:-marketmind};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      MARKETMIND_ADMIN_KEY: ${MARKETMIND_ADMIN_KEY:?Set MARKETMIND_ADMIN_KEY in .env}
+      MARKETMIND_AI_TOKEN: ${MARKETMIND_AI_TOKEN:?Set MARKETMIND_AI_TOKEN in .env}
+      MARKETMIND_AI_BASEURL: http://ai:8091
+      MARKETMIND_WORKSPACE_ROOT: /app
+      Persistence__AutoMigrate: "true"
+    volumes:
+      - raw-snapshots:/app/data/raw-snapshots
+    # No published ports: requests enter through the web container proxy.
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${MARKETMIND_WEB_PORT:-8080}:8080"
+
+volumes:
+  postgres-data:
+  raw-snapshots:
